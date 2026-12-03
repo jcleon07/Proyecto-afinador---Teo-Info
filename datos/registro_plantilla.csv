@@ -1,0 +1,5 @@
+archivo,instrumento,nota_esperada,celular_hz,celular_nota,celular_cents,audacity_hz,comentario
+grabaciones/guitarra_c6_Mi2.wav,guitarra,Mi2,82.6,Mi2,+4,,
+grabaciones/guitarra_c5_La2.wav,guitarra,La2,,,,,
+grabaciones/piano_La4.wav,piano,La4,,,,,
+grabaciones/voz_La3.wav,voz,La3,,,,,
