@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afinador</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-instrumento="guitarra" data-fuente="vivo" data-vivo="inicio" data-lectura="vacia">
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-diapason" viewBox="0 0 24 24"><path d="M8 3v7a4 4 0 0 0 8 0V3M12 14v7"/></symbol>
+    <symbol id="i-vivo" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 5v14M20 10v4"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-tocar" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-listo" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-elegir" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-sin-micro" viewBox="0 0 24 24"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 10V6a3 3 0 0 0-5.7-1.3M5.5 11.5a6.5 6.5 0 0 0 10.9 4.8M18.5 11.5c0 .9-.2 1.8-.5 2.6M12 18v3M4 4l16 16"/></symbol>
+  </defs>
+</svg>
+
+<div class="fondo" aria-hidden="true"><i></i><i></i></div>
+
+<header class="barra">
+  <div class="marca">
+    <svg class="icono"><use href="#i-diapason"/></svg>
+    <span>Afinador</span>
+  </div>
+
+  <fieldset class="selector" id="fuente">
+    <legend class="oculto">Fuente del sonido</legend>
+    <label><input type="radio" name="fuente" value="vivo" checked>
+      <span><svg class="icono"><use href="#i-vivo"/></svg>En vivo</span></label>
+    <label><input type="radio" name="fuente" value="archivo">
+      <span><svg class="icono"><use href="#i-archivo"/></svg>Archivo</span></label>
+    <i class="selector-pulgar" aria-hidden="true"></i>
+  </fieldset>
+
+  <fieldset class="selector" id="instrumento">
+    <legend class="oculto">Instrumento</legend>
+    <label><input type="radio" name="instrumento" value="guitarra" checked><span>Guitarra</span></label>
+    <label><input type="radio" name="instrumento" value="piano"><span>Piano</span></label>
+    <label><input type="radio" name="instrumento" value="voz"><span>Voz</span></label>
+    <i class="selector-pulgar" aria-hidden="true"></i>
+  </fieldset>
+</header>
+
+<main class="escena">
+
+  <!-- ======================= Lectura ======================= -->
+  <section class="dial" aria-label="Lectura del afinador">
+    <div class="dial-tarjeta">
+      <div class="disco" aria-hidden="true"></div>
+
+      <div class="medidor">
+        <svg class="arco" viewBox="0 0 600 320" aria-hidden="true">
+          <path class="arco-zona" d=""/>
+          <g class="arco-marcas"></g>
+          <text class="arco-signo" x="74" y="170">♭</text>
+          <text class="arco-signo" x="526" y="170">♯</text>
+          <g class="aguja">
+            <line class="aguja-halo" x1="300" y1="92" x2="300" y2="44"/>
+            <line class="aguja-cuerpo" x1="300" y1="92" x2="300" y2="44"/>
+          </g>
+        </svg>
+
+        <div class="lectura">
+          <div class="nota" aria-live="polite" aria-atomic="true">
+            <span class="nota-nombre"></span><span class="nota-alteracion"></span><span class="nota-octava"></span>
+          </div>
+          <div class="indicacion">
+            <svg class="icono"><use href="#i-listo"/></svg><span></span>
+          </div>
+          <div class="cifras">
+            <span class="cifra"><b id="cents"></b> cents</span>
+            <span class="cifra"><b id="hz"></b> Hz</span>
+            <span class="cifra cifra-letra" id="nota-en"></span>
+          </div>
+        </div>
+
+        <div class="espera" aria-hidden="true">
+          <div class="espera-barras"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Toca una nota</p>
+        </div>
+
+        <div class="aviso" id="aviso-micro">
+          <svg class="icono"><use href="#i-sin-micro"/></svg>
+          <p class="aviso-titulo"></p>
+          <p class="aviso-ayuda"></p>
+          <div class="aviso-acciones">
+            <button class="boton" id="reintentar">Reintentar</button>
+            <button class="boton boton-suave" id="usar-archivo">Usar un archivo</button>
+          </div>
+        </div>
+
+        <div class="soltar">
+          <svg class="icono"><use href="#i-elegir"/></svg>
+          <p>Suelta un WAV aquí</p>
+          <button class="boton" id="elegir">Elegir archivo</button>
+          <input type="file" id="entrada-archivo" accept=".wav,.flac,.ogg,audio/*" hidden>
+        </div>
+      </div>
+
+      <button class="escucha" id="escucha" aria-label="Empezar a escuchar">
+        <i class="escucha-nivel" aria-hidden="true"></i>
+        <svg class="icono icono-micro"><use href="#i-micro"/></svg>
+        <svg class="icono icono-pausa"><use href="#i-pausa"/></svg>
+        <span class="escucha-texto">Escuchar</span>
+      </button>
+
+      <p class="referencia">La4 = 440 Hz</p>
+    </div>
+
+    <!-- Figuras: asoman por encima del marco -->
+    <div class="figuras" aria-hidden="true">
+
+      <svg class="figura figura-guitarra" viewBox="0 0 420 900">
+        <defs>
+          <linearGradient id="g-tapa" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE6B8"/><stop offset="1" stop-color="#F5A94F"/>
+          </linearGradient>
+          <linearGradient id="g-mastil" x1="0" x2="1">
+            <stop offset="0" stop-color="#5B3421"/><stop offset="1" stop-color="#3A2013"/>
+          </linearGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F3F6F8"/><stop offset="1" stop-color="#A9B4BE"/>
+          </linearGradient>
+          <path id="g-cuerpo" d="M210 846C302 846 366 782 366 700C366 640 330 606 312 574C298 550 312 528 324 494C340 436 292 376 210 376C128 376 80 436 96 494C108 528 122 550 108 574C90 606 54 640 54 700C54 782 118 846 210 846Z"/>
+          <path id="g-cabeza" d="M186 134L234 134L246 112L250 42Q250 20 228 18L192 18Q170 20 170 42L174 112Z"/>
+        </defs>
+        <!-- canto -->
+        <g fill="#A4551A">
+          <use href="#g-cuerpo" transform="translate(2 3)"/><use href="#g-cuerpo" transform="translate(4 6)"/>
+          <use href="#g-cuerpo" transform="translate(6 9)"/><use href="#g-cuerpo" transform="translate(8 12)"/>
+          <use href="#g-cuerpo" transform="translate(10 15)"/><use href="#g-cuerpo" transform="translate(12 18)"/>
+        </g>
+        <use href="#g-cuerpo" fill="url(#g-tapa)"/>
+        <use href="#g-cuerpo" fill="none" stroke="#FFF6E3" stroke-width="5" transform="translate(210 611) scale(.95) translate(-210 -611)"/>
+        <!-- boca -->
+        <circle cx="210" cy="566" r="66" fill="none" stroke="#FFF6E3" stroke-width="2.5"/>
+        <circle cx="210" cy="566" r="58" fill="none" stroke="#C4762B" stroke-width="6"/>
+        <circle cx="210" cy="566" r="49" fill="#3A2013"/>
+        <path d="M168 541A49 49 0 0 1 252 541A62 62 0 0 0 168 541Z" fill="#1F100A"/>
+        <!-- puente -->
+        <rect x="152" y="716" width="122" height="24" rx="9" fill="#27150D"/>
+        <rect x="148" y="710" width="122" height="24" rx="9" fill="#3F2416"/>
+        <rect x="160" y="715" width="98" height="5" rx="2.5" fill="#FFF6E3"/>
+        <!-- mástil -->
+        <path d="M194 132L240 132L244 516L190 516Z" fill="#27150D"/>
+        <path d="M188 130L232 130L236 516L184 516Z" fill="url(#g-mastil)"/>
+        <g stroke="#E9D9BF" stroke-width="2.4" stroke-linecap="round">
+          <path d="M188 163H232M188 194H232M187 224H233M187 251H233M187 278H233M187 302H233M186 326H234M186 348H234M186 369H234M186 388H234M185 407H235M185 424H235M185 441H235M185 456H235M185 471H235M184 485H236M184 498H236"/>
+        </g>
+        <g fill="#F4E7D0">
+          <circle cx="210" cy="209" r="4.5"/><circle cx="210" cy="265" r="4.5"/><circle cx="210" cy="314" r="4.5"/>
+          <circle cx="210" cy="358" r="4.5"/><circle cx="201" cy="415" r="4"/><circle cx="219" cy="415" r="4"/>
+        </g>
+        <!-- cabeza y clavijas -->
+        <g fill="url(#g-metal)" stroke="#7F8A95" stroke-width="1.5">
+          <rect x="142" y="38" width="30" height="18" rx="8"/><rect x="144" y="67" width="30" height="18" rx="8"/><rect x="146" y="96" width="30" height="18" rx="8"/>
+          <rect x="248" y="38" width="30" height="18" rx="8"/><rect x="246" y="67" width="30" height="18" rx="8"/><rect x="244" y="96" width="30" height="18" rx="8"/>
+        </g>
+        <use href="#g-cabeza" fill="#27150D" transform="translate(6 5)"/>
+        <use href="#g-cabeza" fill="#6E3D20"/>
+        <use href="#g-cabeza" fill="none" stroke="#8A5230" stroke-width="3" transform="translate(210 76) scale(.86) translate(-210 -76)"/>
+        <rect x="186" y="126" width="48" height="9" rx="2.5" fill="#FFF6E3"/>
+        <g fill="#E3E8EC" stroke="#7F8A95" stroke-width="1.2">
+          <circle cx="188" cy="104" r="5"/><circle cx="186" cy="76" r="5"/><circle cx="184" cy="48" r="5"/>
+          <circle cx="232" cy="104" r="5"/><circle cx="234" cy="76" r="5"/><circle cx="236" cy="48" r="5"/>
+        </g>
+        <!-- cuerdas: de la 6.ª (izquierda) a la 1.ª -->
+        <g class="cuerdas" stroke="#FBF3E4" stroke-linecap="round" fill="none">
+          <g class="cuerda" data-cuerda="0"><path d="M188 104L193 130" stroke-width="2"/><line x1="193" y1="130" x2="172" y2="718" stroke-width="3.2"/></g>
+          <g class="cuerda" data-cuerda="1"><path d="M186 76L199.8 130" stroke-width="1.8"/><line x1="199.8" y1="130" x2="187.2" y2="718" stroke-width="2.8"/></g>
+          <g class="cuerda" data-cuerda="2"><path d="M184 48L206.6 130" stroke-width="1.6"/><line x1="206.6" y1="130" x2="202.4" y2="718" stroke-width="2.4"/></g>
+          <g class="cuerda" data-cuerda="3"><path d="M236 48L213.4 130" stroke-width="1.3"/><line x1="213.4" y1="130" x2="217.6" y2="718" stroke-width="1.9"/></g>
+          <g class="cuerda" data-cuerda="4"><path d="M234 76L220.2 130" stroke-width="1.1"/><line x1="220.2" y1="130" x2="232.8" y2="718" stroke-width="1.5"/></g>
+          <g class="cuerda" data-cuerda="5"><path d="M232 104L227 130" stroke-width="1"/><line x1="227" y1="130" x2="248" y2="718" stroke-width="1.2"/></g>
+        </g>
+      </svg>
+
+      <svg class="figura figura-piano" viewBox="0 0 470 430">
+        <defs>
+          <linearGradient id="p-blanca" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF0F7"/>
+          </linearGradient>
+          <linearGradient id="p-negra" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3A4658"/><stop offset=".5" stop-color="#232C3A"/><stop offset="1" stop-color="#161D28"/>
+          </linearGradient>
+          <linearGradient id="p-caja" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#34425A"/><stop offset="1" stop-color="#1B2433"/>
+          </linearGradient>
+        </defs>
+        <!-- caja -->
+        <rect x="18" y="20" width="444" height="366" rx="26" fill="#0F1620"/>
+        <rect x="8" y="8" width="444" height="366" rx="26" fill="#1B2433"/>
+        <rect x="8" y="8" width="444" height="96" rx="26" fill="url(#p-caja)"/>
+        <rect x="26" y="24" width="408" height="10" rx="5" fill="#4A5A75" opacity=".7"/>
+        <rect x="20" y="94" width="420" height="9" rx="3" class="fieltro"/>
+        <!-- teclas blancas: Do Re Mi Fa Sol La Si -->
+        <g class="blancas">
+          <g class="tecla" data-clase="0"><rect class="frente" x="22" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="22" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="2"><rect class="frente" x="82" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="82" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="4"><rect class="frente" x="142" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="142" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="5"><rect class="frente" x="202" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="202" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="7"><rect class="frente" x="262" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="262" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="9"><rect class="frente" x="322" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="322" y="104" width="56" height="244" rx="9"/></g>
+          <g class="tecla" data-clase="11"><rect class="frente" x="382" y="330" width="56" height="34" rx="9"/><rect class="tapa" x="382" y="104" width="56" height="244" rx="9"/></g>
+        </g>
+        <!-- teclas negras -->
+        <g class="negras">
+          <g class="tecla" data-clase="1"><rect class="frente" x="62" y="104" width="36" height="164" rx="7"/><rect class="tapa" x="62" y="104" width="36" height="150" rx="7"/><rect class="brillo" x="69" y="112" width="7" height="126" rx="3.5"/></g>
+          <g class="tecla" data-clase="3"><rect class="frente" x="122" y="104" width="36" height="164" rx="7"/><rect class="tapa" x="122" y="104" width="36" height="150" rx="7"/><rect class="brillo" x="129" y="112" width="7" height="126" rx="3.5"/></g>
+          <g class="tecla" data-clase="6"><rect class="frente" x="242" y="104" width="36" height="164" rx="7"/><rect class="tapa" x="242" y="104" width="36" height="150" rx="7"/><rect class="brillo" x="249" y="112" width="7" height="126" rx="3.5"/></g>
+          <g class="tecla" data-clase="8"><rect class="frente" x="302" y="104" width="36" height="164" rx="7"/><rect class="tapa" x="302" y="104" width="36" height="150" rx="7"/><rect class="brillo" x="309" y="112" width="7" height="126" rx="3.5"/></g>
+          <g class="tecla" data-clase="10"><rect class="frente" x="362" y="104" width="36" height="164" rx="7"/><rect class="tapa" x="362" y="104" width="36" height="150" rx="7"/><rect class="brillo" x="369" y="112" width="7" height="126" rx="3.5"/></g>
+        </g>
+      </svg>
+
+      <svg class="figura figura-voz" viewBox="0 0 340 780">
+        <defs>
+          <radialGradient id="v-rejilla" cx=".36" cy=".3" r=".8">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9D2DC"/><stop offset="1" stop-color="#7C8898"/>
+          </radialGradient>
+          <linearGradient id="v-mango" x1="0" x2="1">
+            <stop offset="0" stop-color="#3B4759"/><stop offset=".35" stop-color="#232C3A"/><stop offset="1" stop-color="#121821"/>
+          </linearGradient>
+          <pattern id="v-malla" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 0H15M0 0V15" stroke="#566273" stroke-width="2.2" opacity=".55"/>
+          </pattern>
+          <clipPath id="v-esfera"><circle cx="150" cy="150" r="118"/></clipPath>
+        </defs>
+        <!-- ondas -->
+        <g class="ondas" fill="none" stroke-linecap="round" stroke-width="9">
+          <path d="M276 66A150 150 0 0 1 300 150"/>
+          <path d="M300 34A192 192 0 0 1 334 150"/>
+        </g>
+        <!-- mango -->
+        <path d="M112 270L196 270L180 760Q154 776 128 760Z" fill="#0C1118" transform="translate(8 6)"/>
+        <path d="M108 270L192 270L176 760Q150 776 124 760Z" fill="url(#v-mango)"/>
+        <path d="M122 290L134 290L138 740L130 744Z" fill="#FFFFFF" opacity=".14"/>
+        <rect x="134" y="352" width="32" height="58" rx="16" fill="#0C1118"/>
+        <rect x="140" y="358" width="20" height="26" rx="10" class="interruptor"/>
+        <!-- anillo -->
+        <rect x="96" y="238" width="108" height="46" rx="16" fill="#0C1118" transform="translate(6 5)"/>
+        <rect x="96" y="238" width="108" height="46" rx="16" class="anillo"/>
+        <rect x="106" y="246" width="88" height="8" rx="4" fill="#FFFFFF" opacity=".45"/>
+        <!-- rejilla -->
+        <circle cx="158" cy="157" r="118" fill="#3A4556"/>
+        <circle cx="150" cy="150" r="118" fill="url(#v-rejilla)"/>
+        <rect x="20" y="20" width="270" height="270" fill="url(#v-malla)" clip-path="url(#v-esfera)"/>
+        <path d="M34 168Q150 214 266 168" fill="none" stroke="#5F6B7C" stroke-width="13" stroke-linecap="round"/>
+        <path d="M34 164Q150 210 266 164" fill="none" stroke="#E9EEF3" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="108" cy="92" rx="38" ry="24" fill="#FFFFFF" opacity=".5" transform="rotate(-32 108 92)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ======================= Tira del instrumento ======================= -->
+  <section class="tira">
+    <div class="tira-vista tira-clavijas" id="clavijas" role="group" aria-label="Cuerdas de la guitarra"></div>
+    <div class="tira-vista tira-teclado" id="teclado" role="group" aria-label="Teclado de La2 a La5"></div>
+    <div class="tira-vista tira-trazo"><canvas id="trazo" aria-label="Altura de la voz en el tiempo"></canvas></div>
+    <div class="tira-vista tira-banco">
+      <div class="banco" id="banco" role="group" aria-label="Grabaciones del banco"></div>
+    </div>
+    <div class="tira-vista tira-archivo">
+      <button class="redondo" id="reproducir" aria-label="Reproducir">
+        <svg class="icono icono-tocar"><use href="#i-tocar"/></svg>
+        <svg class="icono icono-pausa"><use href="#i-pausa"/></svg>
+      </button>
+      <canvas id="onda" aria-label="Forma de onda y tramo analizado"></canvas>
+      <span class="archivo-nombre" id="archivo-nombre"></span>
+      <button class="redondo redondo-suave" id="cerrar-archivo" aria-label="Cerrar archivo">
+        <svg class="icono"><use href="#i-cerrar"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================= Espectro y métodos ======================= -->
+  <section class="analisis" aria-label="Espectro y métodos">
+    <div class="espectro"><canvas id="espectro" aria-label="Espectro con la fundamental y sus armónicos"></canvas></div>
+    <ul class="metodos" id="metodos">
+      <li data-metodo="fft"><b>FFT</b><span class="metodo-hz"></span><span class="metodo-marca"></span></li>
+      <li data-metodo="hps"><b>HPS</b><span class="metodo-hz"></span><span class="metodo-marca"></span></li>
+      <li data-metodo="yin"><b>YIN</b><span class="metodo-hz"></span><span class="metodo-marca"></span></li>
+    </ul>
+  </section>
+</main>
+
+<div class="soltar-pantalla" aria-hidden="true"><p>Suelta el archivo</p></div>
+<div class="mensaje" id="mensaje" role="status" hidden></div>
+<audio id="audio" preload="auto"></audio>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

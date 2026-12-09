@@ -1,0 +1,582 @@
+/* Afinador: interfaz. Un color de foco por instrumento; el verde solo significa "afinado". */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fuentes/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@property --acento       { syntax: "<color>"; inherits: true; initial-value: #F08A24; }
+@property --acento-suave { syntax: "<color>"; inherits: true; initial-value: #FFEBD2; }
+@property --acento-medio { syntax: "<color>"; inherits: true; initial-value: #FFCE99; }
+
+:root {
+  --tinta: #10323C;
+  --tinta-2: #54727C;
+  --linea: #D6E3E6;
+  --canto: #CBDDE1;
+  --papel: #FFFFFF;
+  --afinado: #19BF88;
+  --afinado-texto: #0A7A55;
+  --afinado-suave: #D5F6E8;
+  --fft: #257DE0;
+  --hps: #F47230;
+  --yin: #00B894;
+  --radio: 38px;
+  --resorte: cubic-bezier(.3, 1.45, .45, 1);
+  --suave: cubic-bezier(.2, .7, .2, 1);
+  --simbolos: "Segoe UI Symbol", "Apple Symbols", "Noto Music", "Noto Sans Symbols 2", sans-serif;
+}
+
+body[data-instrumento="guitarra"] { --acento: #F08A24; --acento-texto: #9C4E00; --acento-suave: #FFEBD2; --acento-medio: #FFCE99; }
+body[data-instrumento="piano"]    { --acento: #3D6BEB; --acento-texto: #2A4FC2; --acento-suave: #E1E9FF; --acento-medio: #B7CAFF; }
+body[data-instrumento="voz"]      { --acento: #E5487C; --acento-texto: #AE2356; --acento-suave: #FFE2EB; --acento-medio: #FFB5CC; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: linear-gradient(172deg, #E1EEF4 0%, #ECF4F2 55%, #F4F7EF 100%) fixed;
+  color: var(--tinta);
+  font-family: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: --acento .6s, --acento-suave .6s, --acento-medio .6s;
+}
+
+button { font: inherit; color: inherit; }
+p { margin: 0; }
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.icono {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- fondo */
+
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fondo i {
+  position: absolute; border-radius: 50%; filter: blur(90px);
+  background: var(--acento-medio); opacity: .55;
+}
+.fondo i:nth-child(1) { width: 46vw; height: 46vw; right: -12vw; top: -18vw; animation: deriva 26s ease-in-out infinite alternate; }
+.fondo i:nth-child(2) { width: 38vw; height: 38vw; left: -14vw; bottom: -20vw; background: #BFE9DA; animation: deriva 32s ease-in-out infinite alternate-reverse; }
+@keyframes deriva { to { transform: translate(-5vw, 4vw) scale(1.12); } }
+
+/* ---------------------------------------------------------------- barra */
+
+.barra {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px;
+  width: min(1240px, 100%); margin: 0 auto; padding: 18px 32px 10px;
+  position: relative; z-index: 1;
+}
+.marca { display: flex; align-items: center; gap: 9px; margin-right: 22px; font-size: 20px; font-weight: 750; letter-spacing: -.01em; }
+.marca .icono { width: 24px; height: 24px; stroke-width: 2.6; color: var(--acento); }
+
+.selector {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  margin: 0; padding: 5px; border: 0; border-radius: 999px; min-width: 0;
+  background: rgba(16, 50, 60, .075);
+}
+.selector label { position: relative; z-index: 1; cursor: pointer; }
+.selector input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.selector span {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 20px; border-radius: 999px; white-space: nowrap;
+  font-size: 15px; font-weight: 620; color: var(--tinta-2);
+  transition: color .25s;
+}
+.selector input:checked + span { color: var(--tinta); }
+.selector label:hover span { color: var(--tinta); }
+.selector input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 1px; }
+.selector-pulgar {
+  position: absolute; top: 5px; bottom: 5px; left: 5px;
+  width: calc((100% - 10px) / var(--n, 2));
+  border-radius: 999px; background: var(--papel);
+  box-shadow: 0 2px 0 var(--canto), 0 6px 10px -6px rgba(16, 50, 60, .4);
+  transition: transform .5s var(--resorte);
+}
+.selector:has(label:nth-of-type(2) input:checked) .selector-pulgar { transform: translateX(100%); }
+.selector:has(label:nth-of-type(3) input:checked) .selector-pulgar { transform: translateX(200%); }
+#instrumento { --n: 3; }
+
+/* ---------------------------------------------------------------- escena */
+
+.escena {
+  display: grid; grid-template-rows: minmax(300px, 1fr) auto auto; gap: 20px;
+  width: min(1240px, 100%); margin: 0 auto; padding: 10px 32px 30px;
+  min-height: 0; perspective: 1700px;
+}
+
+/* ---------------------------------------------------------------- dial */
+
+.dial {
+  position: relative; min-height: 0; container-type: size;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .2s linear;
+}
+.dial-tarjeta {
+  position: relative; height: 100%; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  border-radius: var(--radio);
+  background: linear-gradient(180deg, #FFFFFF, #F5FAFB);
+  box-shadow: 0 10px 0 var(--canto), 0 40px 50px -26px rgba(16, 50, 60, .42);
+}
+
+.disco {
+  position: absolute; right: -5%; top: 50%; width: 44%; aspect-ratio: 1;
+  translate: 0 -44%; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, var(--acento-suave), var(--acento-medio));
+}
+
+.medidor {
+  grid-column: 1; align-self: center; justify-self: center; position: relative;
+  width: min(690px, 58cqw, calc((100cqh - 56px) * 1.875));
+  aspect-ratio: 600 / 320;
+  container-type: inline-size;
+}
+
+.arco { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .4s; }
+body[data-lectura="vacia"] .arco { opacity: .42; }
+.arco-marcas line { stroke: var(--tinta); stroke-linecap: round; }
+.arco-zona { fill: none; stroke: var(--afinado-suave); stroke-width: 36; transition: stroke .3s; }
+.arco-signo { font-family: var(--simbolos); font-size: 30px; fill: var(--tinta-2); text-anchor: middle; }
+.aguja { transform-box: view-box; transform-origin: 300px 330px; transition: opacity .3s; }
+body[data-lectura="vacia"] .aguja { opacity: 0; }
+.aguja-cuerpo { stroke: var(--tinta); stroke-width: 7; stroke-linecap: round; transition: stroke .25s; }
+.aguja-halo { stroke: var(--acento); stroke-width: 20; stroke-linecap: round; opacity: .25; transition: stroke .25s, opacity .25s; }
+body[data-afinacion="afinado"] .aguja-cuerpo { stroke: var(--afinado-texto); }
+body[data-afinacion="afinado"] .aguja-halo { opacity: 0; }
+body[data-afinacion="afinado"] .arco-zona { stroke: var(--afinado); }
+
+/* -- lectura */
+
+.lectura {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; justify-items: center; gap: 1.5cqw;
+  transition: opacity .3s, translate .4s var(--suave);
+}
+body[data-lectura="vacia"] .lectura { opacity: 0; translate: 0 10px; pointer-events: none; }
+
+.nota {
+  display: inline-flex; align-items: flex-start;
+  font-size: 22cqw; font-weight: 800; font-stretch: 80%; line-height: .8; letter-spacing: -.035em;
+  transition: color .3s;
+}
+.nota.cambia { animation: nota-entra .34s var(--resorte); }
+@keyframes nota-entra { from { opacity: 0; translate: 0 .22em; scale: .94; } }
+.nota-alteracion { font-family: var(--simbolos); font-size: .4em; font-weight: 400; line-height: 1; margin: .1em 0 0 .06em; letter-spacing: 0; }
+.nota-octava { align-self: flex-end; margin: 0 0 .04em .1em; font-size: .34em; font-weight: 600; font-stretch: 100%; letter-spacing: 0; line-height: 1; color: var(--tinta-2); }
+body[data-afinacion="afinado"] .nota { color: var(--afinado-texto); }
+
+.indicacion {
+  display: inline-flex; align-items: center; gap: 1.1cqw;
+  padding: .9cqw 2.6cqw .9cqw 2cqw; border-radius: 999px;
+  background: rgba(16, 50, 60, .07);
+  font-size: max(13px, 2.9cqw); font-weight: 650;
+  transition: background .3s, color .3s;
+}
+.indicacion .icono { width: 1.15em; height: 1.15em; stroke-width: 2.6; }
+.indicacion.cambia { animation: pastilla .4s var(--resorte); }
+@keyframes pastilla { from { scale: .86; } }
+body[data-afinacion="afinado"] .indicacion { background: var(--afinado-suave); color: var(--afinado-texto); }
+
+.cifras { display: flex; align-items: baseline; gap: 4cqw; font-size: max(12px, 2.6cqw); font-weight: 500; color: var(--tinta-2); }
+.cifra b { display: inline-block; min-width: 2.6ch; text-align: right; font-size: 1.3em; font-weight: 700; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cifra-letra { font-weight: 650; color: var(--tinta-2); }
+
+/* -- estados del centro: espera, aviso, soltar */
+
+.espera, .soltar, .aviso {
+  position: absolute; left: 0; right: 0; bottom: 3cqw;
+  display: grid; justify-items: center; gap: 1.8cqw; text-align: center;
+  opacity: 0; visibility: hidden; translate: 0 10px;
+  transition: opacity .25s, translate .35s var(--suave), visibility 0s .25s;
+}
+body[data-fuente="vivo"][data-vivo="escuchando"][data-lectura="vacia"] .espera,
+body[data-fuente="archivo"][data-lectura="vacia"]:not([data-archivo="cargando"]) .soltar,
+body[data-fuente="vivo"][data-vivo="bloqueado"] .aviso {
+  opacity: 1; visibility: visible; translate: 0 0;
+  transition: opacity .3s .1s, translate .45s .1s var(--suave);
+}
+.espera p, .soltar p { font-size: max(14px, 3.1cqw); font-weight: 600; color: var(--tinta-2); }
+
+.espera-barras { display: flex; align-items: center; gap: 1.3cqw; height: 13cqw; }
+.espera-barras i {
+  width: 1.7cqw; border-radius: 999px; background: var(--acento);
+  height: calc(16% + var(--nivel, 0) * var(--m) * 84%);
+  transition: height .09s linear;
+}
+.espera-barras i:nth-child(1), .espera-barras i:nth-child(5) { --m: .45; }
+.espera-barras i:nth-child(2), .espera-barras i:nth-child(4) { --m: .75; }
+.espera-barras i:nth-child(3) { --m: 1; }
+
+.soltar .icono { width: 7cqw; height: 7cqw; color: var(--acento); stroke-width: 1.8; }
+.aviso { bottom: 0; gap: 1.2cqw; }
+.aviso .icono { width: 6cqw; height: 6cqw; color: var(--tinta-2); stroke-width: 1.8; }
+.aviso-titulo { font-size: max(15px, 3.4cqw); font-weight: 700; }
+.aviso-ayuda { font-size: max(13px, 2.5cqw); color: var(--tinta-2); max-width: 34ch; line-height: 1.35; }
+.aviso-acciones { display: flex; gap: 10px; margin-top: .6cqw; }
+
+body[data-archivo="cargando"] .arco { animation: pulso 1s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .2; } }
+
+.boton {
+  padding: 10px 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--tinta); color: #fff; font-size: 15px; font-weight: 650;
+  box-shadow: 0 4px 0 #071E25;
+  transition: translate .12s, box-shadow .12s, background .2s;
+}
+.boton:hover { background: #17414E; }
+.boton:active { translate: 0 3px; box-shadow: 0 1px 0 #071E25; }
+.boton-suave { background: rgba(16, 50, 60, .08); color: var(--tinta); box-shadow: 0 4px 0 rgba(16, 50, 60, .12); }
+.boton-suave:hover { background: rgba(16, 50, 60, .13); }
+.boton-suave:active { box-shadow: 0 1px 0 rgba(16, 50, 60, .12); }
+
+/* -- botón de escucha: grande al centro, pequeño en la esquina mientras escucha */
+
+.escucha {
+  position: absolute; left: 31.8%; top: 62%; width: 118px; height: 118px;
+  translate: -50% -50%; z-index: 3;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--tinta); color: #fff;
+  box-shadow: 0 7px 0 #071E25, 0 22px 26px -12px rgba(16, 50, 60, .55);
+  transition: left .6s var(--suave), top .6s var(--suave), width .6s var(--resorte), height .6s var(--resorte),
+              translate .6s var(--suave), background .3s, color .3s, box-shadow .3s, scale .3s var(--resorte), opacity .3s;
+}
+.escucha:hover { scale: 1.04; }
+.escucha:active { scale: .96; }
+.escucha .icono { grid-area: 1 / 1; width: 44px; height: 44px; stroke-width: 1.9; transition: width .5s var(--resorte), height .5s var(--resorte), opacity .2s; }
+.escucha .icono-pausa { opacity: 0; }
+.escucha-texto {
+  position: absolute; top: calc(100% + 16px); left: 50%; translate: -50% 0;
+  color: var(--tinta); font-size: 17px; font-weight: 650; white-space: nowrap;
+  transition: opacity .2s;
+}
+.escucha-nivel {
+  position: absolute; inset: -7px; border-radius: 50%; border: 3px solid var(--acento);
+  opacity: 0; pointer-events: none;
+}
+body[data-vivo="inicio"] .escucha-nivel { opacity: .9; animation: llamar 2.2s ease-out infinite; }
+@keyframes llamar { 0% { scale: 1; opacity: .9; } 70%, 100% { scale: 1.32; opacity: 0; } }
+body[data-vivo="pidiendo"] .escucha { opacity: .6; pointer-events: none; }
+
+body[data-vivo="escuchando"] .escucha {
+  left: 26px; top: 26px; width: 50px; height: 50px; translate: 0 0;
+  background: var(--papel); color: var(--tinta);
+  box-shadow: 0 4px 0 var(--canto), 0 10px 14px -8px rgba(16, 50, 60, .4);
+}
+body[data-vivo="escuchando"] .escucha .icono { width: 22px; height: 22px; stroke-width: 2.6; }
+body[data-vivo="escuchando"] .escucha .icono-micro { opacity: 0; }
+body[data-vivo="escuchando"] .escucha .icono-pausa { opacity: 1; }
+body[data-vivo="escuchando"] .escucha-texto { opacity: 0; }
+body[data-vivo="escuchando"] .escucha-nivel {
+  inset: -5px; border-width: 2.5px; opacity: calc(.18 + var(--nivel, 0) * .82); scale: calc(1 + var(--nivel, 0) * .16);
+  transition: scale .09s linear, opacity .09s linear;
+}
+body[data-vivo="bloqueado"] .escucha,
+body[data-fuente="archivo"] .escucha { scale: 0; opacity: 0; pointer-events: none; }
+
+.referencia { position: absolute; left: 30px; bottom: 22px; font-size: 13px; font-weight: 500; color: var(--tinta-2); }
+
+/* ---------------------------------------------------------------- figuras */
+
+.figuras {
+  position: absolute; left: 0; right: 0; bottom: 0; top: -84px; z-index: 2;
+  overflow: hidden; border-radius: 0 0 var(--radio) var(--radio); pointer-events: none;
+}
+.figura {
+  position: absolute; opacity: 0; scale: .9;
+  translate: var(--px, 0px) calc(var(--py, 0px) + 70px);
+  filter: drop-shadow(0 22px 16px rgba(16, 50, 60, .3));
+  transition: opacity .25s, translate .45s var(--suave), scale .45s var(--suave);
+}
+body[data-instrumento="guitarra"] .figura-guitarra,
+body[data-instrumento="piano"] .figura-piano,
+body[data-instrumento="voz"] .figura-voz {
+  opacity: 1; scale: 1; translate: var(--px, 0px) var(--py, 0px);
+  transition: opacity .3s .14s, translate .8s .14s var(--resorte), scale .8s .14s var(--resorte);
+  animation: flotar 7s ease-in-out infinite;
+}
+@keyframes flotar { 50% { transform: translateY(-7px); } }
+
+.figura-guitarra { height: 132%; right: 6.5%; top: 1.5%; rotate: 13deg; }
+.figura-piano { width: 31%; right: 3.5%; top: 5%; rotate: -9deg; }
+.figura-voz { height: 150%; right: 8%; top: 2%; rotate: 15deg; }
+
+/* guitarra: la cuerda que suena vibra */
+.cuerda line { transform-box: fill-box; transform-origin: center; transition: stroke .2s; }
+.cuerda.activa line { stroke: #fff; animation: vibrar .07s linear infinite alternate; }
+.cuerda.activa { filter: drop-shadow(0 0 6px var(--acento)); }
+body[data-afinacion="afinado"] .cuerda.activa { filter: drop-shadow(0 0 7px var(--afinado)); }
+@keyframes vibrar { from { transform: translateX(-1.6px); } to { transform: translateX(1.6px); } }
+
+/* piano: la tecla de la nota baja */
+.figura-piano .fieltro { fill: var(--acento); }
+.figura-piano .tecla { transition: transform .12s var(--suave); }
+.blancas .tapa { fill: url(#p-blanca); transition: fill .15s; }
+.blancas .frente { fill: #B9C6D6; }
+.negras .tapa { fill: url(#p-negra); transition: fill .15s; }
+.negras .frente { fill: #0B1017; }
+.negras .brillo { fill: #fff; opacity: .16; }
+.blancas .tecla.activa { transform: translateY(13px); }
+.negras .tecla.activa { transform: translateY(9px); }
+.tecla.activa .tapa { fill: var(--acento); }
+body[data-afinacion="afinado"] .tecla.activa .tapa { fill: var(--afinado); }
+
+/* micrófono: las ondas siguen el nivel */
+.figura-voz .anillo, .figura-voz .interruptor { fill: var(--acento); }
+.figura-voz .ondas { stroke: var(--acento); }
+.figura-voz .ondas path { opacity: calc(var(--nivel, 0) * 1.5 - var(--d, 0)); transition: opacity .1s linear; }
+.figura-voz .ondas path:nth-child(2) { --d: .45; }
+
+/* ---------------------------------------------------------------- tira */
+
+.tira { position: relative; height: 92px; }
+.tira-vista {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; translate: 0 12px;
+  transition: opacity .2s, translate .3s var(--suave), visibility 0s .2s;
+}
+body[data-fuente="vivo"][data-instrumento="guitarra"] .tira-clavijas,
+body[data-fuente="vivo"][data-instrumento="piano"] .tira-teclado,
+body[data-fuente="vivo"][data-instrumento="voz"] .tira-trazo,
+body[data-fuente="archivo"]:not([data-archivo="si"]) .tira-banco,
+body[data-fuente="archivo"][data-archivo="si"] .tira-archivo {
+  opacity: 1; visibility: visible; translate: 0 0;
+  transition: opacity .3s .12s, translate .5s .12s var(--suave);
+}
+
+/* -- clavijas (guitarra) */
+
+.tira-clavijas { gap: clamp(8px, 2vw, 22px); }
+.clavija {
+  position: relative; width: 70px; height: 70px; flex: none; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--papel); color: var(--tinta);
+  font-size: 22px; font-weight: 750; font-stretch: 88%; letter-spacing: -.02em;
+  box-shadow: 0 6px 0 var(--canto), 0 16px 18px -10px rgba(16, 50, 60, .38);
+  transition: translate .4s var(--resorte), scale .4s var(--resorte), background .3s, color .3s, box-shadow .3s;
+}
+.clavija sub { font-size: .58em; font-weight: 600; color: var(--tinta-2); vertical-align: baseline; margin-left: 1px; transition: color .3s; }
+.clavija:hover { translate: 0 -3px; }
+.clavija:active { translate: 0 4px; box-shadow: 0 2px 0 var(--canto); }
+.clavija.activa { translate: 0 -8px; scale: 1.14; box-shadow: 0 6px 0 var(--acento), 0 20px 20px -10px rgba(16, 50, 60, .4); }
+.clavija.afinada { background: var(--afinado-suave); color: var(--afinado-texto); box-shadow: 0 6px 0 #9DE2C6, 0 16px 18px -10px rgba(16, 50, 60, .3); }
+.clavija.afinada sub { color: var(--afinado-texto); }
+.clavija.afinada.activa { box-shadow: 0 6px 0 var(--afinado), 0 20px 20px -10px rgba(16, 50, 60, .4); }
+.clavija-listo {
+  position: absolute; right: -4px; top: -4px; width: 24px; height: 24px; padding: 4px;
+  border-radius: 50%; background: var(--afinado); color: #fff; stroke-width: 3.4;
+  scale: 0; transition: scale .4s var(--resorte);
+}
+.clavija.afinada .clavija-listo { scale: 1; }
+.clavija.suena::after, .tecla-tira.suena::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 3px solid var(--acento); animation: onda-toque .9s ease-out forwards; pointer-events: none;
+}
+@keyframes onda-toque { to { scale: 1.7; opacity: 0; } }
+
+/* -- teclado (piano) */
+
+.teclado { position: relative; display: flex; width: min(100%, 880px); height: 80px; }
+.blanca-tira { position: relative; flex: 1; }
+.tecla-tira {
+  position: absolute; inset: 0 1.5px 6px; padding: 0; border: 0; cursor: pointer;
+  border-radius: 3px 3px 8px 8px; background: var(--papel);
+  box-shadow: 0 6px 0 var(--canto);
+  display: grid; align-items: end; justify-items: center;
+  font-size: 11px; font-weight: 600; color: var(--tinta-2);
+  transition: background .15s, translate .12s, box-shadow .12s, color .15s;
+}
+.tecla-tira span { margin-bottom: 5px; }
+.tecla-tira.negra {
+  inset: 0 auto auto 100%; width: 62%; height: 58%; translate: -50% 0; z-index: 2;
+  border-radius: 2px 2px 5px 5px; background: var(--tinta);
+  box-shadow: 0 4px 0 #071E25;
+}
+.tecla-tira:active, .tecla-tira.activa { translate: 0 4px; box-shadow: 0 2px 0 var(--canto); }
+.tecla-tira.negra:active, .tecla-tira.negra.activa { translate: -50% 3px; box-shadow: 0 1px 0 #071E25; }
+.tecla-tira.activa { background: var(--acento); color: #fff; }
+body[data-afinacion="afinado"] .tecla-tira.activa { background: var(--afinado); }
+
+/* -- trazo (voz) */
+
+.tira-trazo canvas { width: min(100%, 880px); height: 100%; }
+
+/* -- banco y archivo */
+
+.banco {
+  display: flex; align-items: center; gap: 10px; max-width: 100%;
+  padding: 8px 26px 16px; overflow-x: auto; scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+}
+.banco::-webkit-scrollbar { display: none; }
+.banco-grupo { flex: none; margin: 0 2px 0 12px; font-size: 14px; font-weight: 650; color: var(--tinta-2); }
+.banco-grupo:first-child { margin-left: 0; }
+.ficha {
+  flex: none; display: flex; align-items: baseline; gap: 7px;
+  padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--papel); font-size: 16px; font-weight: 700;
+  box-shadow: 0 4px 0 var(--canto);
+  transition: translate .15s, box-shadow .15s, background .2s;
+}
+.ficha small { font-size: 12.5px; font-weight: 500; color: var(--tinta-2); }
+.ficha:hover { translate: 0 -2px; }
+.ficha:active { translate: 0 3px; box-shadow: 0 1px 0 var(--canto); }
+.banco-vacio { font-size: 14px; color: var(--tinta-2); }
+
+.tira-archivo { gap: 16px; }
+.tira-archivo canvas { flex: 1; min-width: 0; height: 78px; cursor: pointer; }
+.archivo-nombre { flex: 0 1 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 550; color: var(--tinta-2); }
+.redondo {
+  flex: none; width: 54px; height: 54px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; cursor: pointer; background: var(--tinta); color: #fff;
+  box-shadow: 0 5px 0 #071E25;
+  transition: translate .12s, box-shadow .12s;
+}
+.redondo:active { translate: 0 3px; box-shadow: 0 2px 0 #071E25; }
+.redondo .icono { grid-area: 1 / 1; width: 24px; height: 24px; }
+.redondo .icono-pausa { opacity: 0; stroke-width: 2.8; }
+.redondo.sonando .icono-pausa { opacity: 1; }
+.redondo.sonando .icono-tocar { opacity: 0; }
+.redondo-suave { width: 42px; height: 42px; background: rgba(16, 50, 60, .08); color: var(--tinta); box-shadow: none; }
+.redondo-suave .icono { width: 18px; height: 18px; }
+.redondo-suave:hover { background: rgba(16, 50, 60, .14); }
+
+/* ---------------------------------------------------------------- análisis */
+
+.analisis {
+  position: relative; height: 148px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 30px;
+  padding-right: 30px; border-radius: 30px;
+  background: linear-gradient(180deg, #FFFFFF, #F5FAFB);
+  box-shadow: 0 8px 0 var(--canto), 0 30px 40px -24px rgba(16, 50, 60, .36);
+}
+.espectro { position: relative; min-width: 0; }
+.espectro canvas {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% + 34px);
+  border-radius: 0 0 0 30px;
+}
+
+.metodos { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; gap: 9px; min-width: 232px; }
+.metodos li {
+  display: grid; grid-template-columns: 48px 1fr 46px; align-items: center; gap: 8px;
+  padding-left: 14px; position: relative; font-size: 15px;
+}
+.metodos li::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 5px; border-radius: 3px; background: var(--c); }
+.metodos li[data-metodo="fft"] { --c: var(--fft); }
+.metodos li[data-metodo="hps"] { --c: var(--hps); }
+.metodos li[data-metodo="yin"] { --c: var(--yin); }
+.metodos b { font-weight: 750; }
+.metodo-hz { text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; color: var(--tinta); white-space: nowrap; }
+.metodo-marca {
+  display: grid; place-items: center; height: 28px; border-radius: 9px;
+  font-size: 14px; font-weight: 750; color: var(--tinta-2); background: rgba(16, 50, 60, .06);
+  transition: background .25s, color .25s;
+}
+.metodo-marca:empty { opacity: 0; }
+.metodo-marca .icono { width: 16px; height: 16px; stroke-width: 3; }
+.metodo-marca.coincide { background: var(--afinado-suave); color: var(--afinado-texto); }
+.metodo-marca.falla { background: #FFE6BD; color: #7A4500; }
+.metodo-marca.cambia { animation: pastilla .4s var(--resorte); }
+
+/* ---------------------------------------------------------------- avisos de pantalla */
+
+.soltar-pantalla {
+  position: fixed; inset: 14px; z-index: 20; display: grid; place-items: center;
+  border: 3px dashed var(--acento); border-radius: 34px;
+  background: rgba(255, 255, 255, .82); backdrop-filter: blur(6px);
+  font-size: 26px; font-weight: 700;
+  opacity: 0; visibility: hidden; scale: .98; transition: opacity .2s, scale .25s var(--suave), visibility 0s .2s;
+}
+body.arrastrando .soltar-pantalla { opacity: 1; visibility: visible; scale: 1; transition: opacity .2s, scale .25s var(--suave); }
+
+.mensaje {
+  position: fixed; left: 50%; bottom: 26px; z-index: 30; translate: -50% 0;
+  max-width: min(520px, calc(100vw - 40px)); padding: 13px 22px; border-radius: 16px;
+  background: var(--tinta); color: #fff; font-size: 15px; font-weight: 550; text-align: center;
+  box-shadow: 0 18px 30px -14px rgba(16, 50, 60, .7);
+  animation: mensaje-entra .4s var(--resorte);
+}
+@keyframes mensaje-entra { from { opacity: 0; translate: -50% 16px; } }
+
+/* ---------------------------------------------------------------- entrada de la página */
+
+.dial, .tira, .analisis, .barra { animation: entrar .7s var(--suave) backwards; }
+.tira { animation-delay: .12s; }
+.analisis { animation-delay: .2s; }
+@keyframes entrar { from { opacity: 0; translate: 0 22px; } }
+
+/* ---------------------------------------------------------------- tamaños */
+
+/* Ventana mediana (el tamaño con que abre la aplicación): la barra se compacta y el teclado
+   asoma menos, para que ninguna figura pase por detrás de los selectores. */
+@media (min-width: 981px) and (max-width: 1219px) {
+  .marca { margin-right: 10px; }
+  .selector span { padding: 9px 14px; }
+  .figura-piano { width: 29%; right: 2.5%; top: 70px; }
+  .figura-voz { right: 6%; }
+}
+
+/* Ventana angosta: una sola columna. La figura queda pequeña en la esquina, apenas
+   asomada sobre el marco, para no tapar ni los controles de arriba ni la lectura. */
+@media (max-width: 980px) {
+  .dial-tarjeta { grid-template-columns: 1fr; }
+  .medidor { align-self: end; margin-bottom: 26px; width: min(600px, 86cqw, calc((100cqh - 150px) * 1.875)); }
+  .escucha { left: 50%; top: 66%; }
+  .disco { width: 34%; right: -9%; top: 0; translate: 0 -34%; }
+  .figuras { top: -16px; }
+  .figura-guitarra { height: 46%; right: 4%; top: 4px; rotate: 18deg; }
+  .figura-piano { width: 24%; right: 2.5%; top: 10px; }
+  .figura-voz { height: 46%; right: 7%; top: 4px; rotate: 20deg; }
+  .referencia { display: none; }
+}
+
+@media (max-width: 720px) {
+  .barra, .escena { padding-left: 16px; padding-right: 16px; }
+  .marca { margin-right: auto; }
+  #instrumento { flex: 1 1 100%; }
+  .selector span { padding: 9px 14px; }
+  .selector .icono { display: none; }
+  .escena { grid-template-rows: minmax(320px, 42dvh) auto auto; gap: 16px; }
+  .medidor { margin-bottom: 18px; }
+  body[data-vivo="bloqueado"] .arco { opacity: .16; }
+  .figura-piano { width: 34%; }
+  .analisis { height: auto; grid-template-columns: 1fr; padding: 0 0 18px; }
+  .espectro { height: 120px; }
+  .espectro canvas { border-radius: 0; }
+  .metodos { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 14px 16px 0; min-width: 0; }
+  .metodos li { grid-template-columns: 1fr; justify-items: start; gap: 2px; padding-left: 12px; }
+  .metodo-hz { text-align: left; font-size: 13px; }
+  .metodo-marca { width: 44px; }
+  .clavija { width: 50px; height: 50px; font-size: 17px; }
+  .archivo-nombre { display: none; }
+}
+
+@media (max-height: 700px) and (min-width: 721px) {
+  .tira { height: 80px; }
+  .clavija { width: 60px; height: 60px; font-size: 19px; }
+  .teclado { height: 72px; }
+  .analisis { height: 128px; }
+  .escena { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .dial { transform: none; }
+}

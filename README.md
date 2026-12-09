@@ -28,6 +28,11 @@ procesar_banco.py         procesar todo el banco y evaluar contra el celular
 comparar_timbre.py        comparar el timbre de dos instrumentos en la misma nota
 generar_sinteticos.py     banco de prueba sintético (para probar sin grabar)
 datos/registro_plantilla.csv
+interfaz/                 afinador con interfaz gráfica (ver «Interfaz»)
+  lectura.py              arma la lectura en pantalla con las funciones de afinador/
+  servidor.py             servidor local, solo biblioteca estándar
+  web/                    la pantalla: HTML, CSS y JavaScript sin dependencias
+  pruebas/                pruebas de la lectura y del servidor
 ```
 
 ## Prueba rápida (sin grabaciones)
@@ -38,6 +43,29 @@ python procesar_banco.py datos/registro_sintetico.csv --salida resultados_sintet
 python comparar_timbre.py datos/sinteticos/timbre_guitarra_La3.wav datos/sinteticos/timbre_piano_La3.wav --etiquetas Guitarra Piano
 python afinar.py datos/sinteticos/guitarra_desafinada_Mi2_-35c.wav --graficar
 ```
+
+## Interfaz
+
+```bash
+python -m interfaz
+```
+
+Abre el afinador en una ventana propia (Edge o Chrome; si no hay ninguno, en el navegador
+predeterminado). No instala nada nuevo: el servidor usa solo la biblioteca estándar y llama a
+las funciones de `afinador/` sin modificarlas, así que lo que se ve en pantalla es lo mismo
+que calculan `afinar.py` y `procesar_banco.py`.
+
+- **En vivo**: escucha el micrófono y analiza los últimos 0,35 s unas diez veces por
+  segundo. La aguja sigue a YIN, igual que `afinar.py`, y marca «Afinado» dentro de ±5 cents.
+  Solo muestra una nota si el nivel supera −50 dBFS y la aperiodicidad de YIN es menor que 0,3.
+- **Archivo**: analiza un WAV con `analizar_archivo` (tramo estable después del ataque).
+  Se puede arrastrar a la ventana, elegirlo o tomarlo de `grabaciones/` y `datos/sinteticos/`.
+- **Abajo**: el espectro del tramo con los armónicos k·f0 y la f0 de cada método. La marca
+  dice si coincide con YIN (✓), si cayó en un armónico (×2, ×3…), en un subarmónico (÷2…) o
+  en otra parte (≠).
+
+Opciones: `--puerto 8765` y `--sin-ventana` (solo imprime la dirección). Las pruebas se
+corren con `python -m unittest discover -s interfaz/pruebas -t .`
 
 ## Flujo con las grabaciones reales
 
