@@ -1,8 +1,11 @@
 """Estimadores de la frecuencia fundamental f0.
 
-- f0_pico_fft : Método 1 de la propuesta (Hann + relleno con ceros + parábola).
-- f0_hps      : Producto armónico espectral (referencia para explicar fallas).
-- f0_yin      : YIN en el dominio del tiempo (referencia para explicar fallas).
+Dominio de la frecuencia:
+- f0_pico_fft            : Método 1 de la propuesta (Hann + relleno con ceros + parábola).
+- f0_espectro_promediado : emulación del Método 2 (espectro promediado de Audacity).
+- f0_hps                 : producto armónico espectral (referencia para explicar fallas).
+Dominio del tiempo:
+- f0_yin                 : YIN, función diferencia normalizada (referencia para explicar fallas).
 """
 
 import numpy as np
@@ -71,7 +74,33 @@ def f0_pico_fft(x, fs, fmin=60.0, fmax=1500.0, relleno=4, interpolar=True, venta
 
 
 # ---------------------------------------------------------------------------
-# Producto armónico espectral (HPS)
+# Emulación del Método 2 (Audacity, "Analizar > Dibujar espectro")
+# ---------------------------------------------------------------------------
+
+def f0_espectro_promediado(x, fs, tamano=16384, fmin=60.0, fmax=1500.0):
+    """Pico del espectro promediado (Welch), como el analizador de Audacity.
+
+    Audacity divide la selección en bloques de `tamano` puntos con ventana de Hann,
+    promedia sus espectros de potencia y muestra el resultado; quien lo usa lee con el
+    cursor la frecuencia del pico más alto. Esta función reproduce ese procedimiento
+    (bloques con 50 % de solapamiento, pico en [fmin, fmax] refinado con la parábola)
+    para tener el Método 2 en el banco sintético y en el barrido de ruido. Con
+    grabaciones reales se usa la lectura hecha a mano en Audacity (columna audacity_hz).
+    """
+    from scipy.signal import welch
+
+    x = np.asarray(x, dtype=np.float64)
+    nper = min(tamano, len(x))
+    f, P = welch(x, fs, window="hann", nperseg=nper, noverlap=nper // 2, nfft=tamano,
+                 scaling="spectrum")
+    banda = np.flatnonzero((f >= fmin) & (f <= fmax))
+    k = banda[np.argmax(P[banda])]
+    d, _ = interpolacion_parabolica(10 * np.log10(P + 1e-20), k)
+    return float((k + d) * fs / tamano), {"tamano": tamano, "resolucion_hz": fs / nper}
+
+
+# ---------------------------------------------------------------------------
+# Producto armónico espectral (HPS) - método en el dominio de la frecuencia
 # ---------------------------------------------------------------------------
 
 def f0_hps(x, fs, fmin=60.0, fmax=1500.0, n_armonicos=5, relleno=8, ventana="hann"):
@@ -109,15 +138,24 @@ def f0_hps(x, fs, fmin=60.0, fmax=1500.0, n_armonicos=5, relleno=8, ventana="han
 # YIN (de Cheveigné & Kawahara, 2002)
 # ---------------------------------------------------------------------------
 
-def f0_yin(x, fs, fmin=60.0, fmax=1500.0, umbral=0.15, trama=0.05, salto=0.0125):
+def f0_yin(x, fs, fmin=60.0, fmax=1500.0, umbral=0.15, trama=0.05, salto=0.0125,
+           pasa_bajas_hz=None):
     """YIN por tramas cortas; devuelve la mediana de las estimaciones.
 
     Trabaja en el dominio del tiempo (busca el periodo T0), por lo que no depende
     de qué armónico tenga más energía. Las tramas son cortas (def. 50 ms, y al menos
     dos periodos de fmin) para que el vibrato no destruya la periodicidad; se
     descartan las tramas más aperiódicas antes de tomar la mediana.
+
+    pasa_bajas_hz : si se da, filtra antes con un Butterworth pasa bajas de orden 6
+        (fase cero). El ruido blanco ocupa toda la banda hasta fs/2 y entra completo en
+        la función diferencia; el filtro deja solo la banda donde están la fundamental y
+        los primeros armónicos, y así sube la SNR efectiva que ve YIN.
     """
     x = np.asarray(x, dtype=np.float64)
+    if pasa_bajas_hz:
+        from scipy.signal import butter, sosfiltfilt
+        x = sosfiltfilt(butter(6, pasa_bajas_hz, fs=fs, output="sos"), x)
     tau_max = int(np.ceil(fs / fmin))
     L = max(int(trama * fs), 2 * tau_max) + tau_max
     if len(x) < L:

@@ -14,9 +14,10 @@ from .notas import frecuencia_a_nota
 # Paleta categórica en orden fijo (validada para daltonismo)
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 COLOR_METODO = {"fft": SERIES[0], "hps": SERIES[1], "yin": SERIES[2],
-                "audacity": SERIES[3], "celular": "#191919"}
+                "audacity": SERIES[3], "audacity_emul": SERIES[3], "yin_pb": SERIES[6], "celular": "#191919"}
 ETIQUETA = {"fft": "Pico FFT", "hps": "HPS", "yin": "YIN",
-            "audacity": "Audacity", "celular": "Celular (ref.)"}
+            "audacity": "Audacity", "audacity_emul": "Audacity (emulado)", "yin_pb": "YIN + pasa bajas 2 kHz",
+            "celular": "Celular (ref.)"}
 
 plt.rcParams.update({
     "figure.dpi": 110, "savefig.dpi": 200, "savefig.bbox": "tight",

@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from afinador import (analizar_archivo, analizar_armonicos, estudio_ventanas,
+from afinador import (analizar_archivo, f0_espectro_promediado, analizar_armonicos, estudio_ventanas,
                       error_cents, clasificar_error, resumen_errores, frecuencia_a_nota)
 from afinador.evaluacion import registro
 from afinador import graficas as G
@@ -47,6 +47,8 @@ def main():
     p.add_argument("--salida", default="resultados")
     p.add_argument("--ventana", type=float, default=0.5)
     p.add_argument("--sin-figuras", action="store_true")
+    p.add_argument("--emular-audacity", action="store_true",
+                   help="agrega el Método 2 emulado (espectro promediado) como 'audacity_emul'")
     a = p.parse_args()
 
     out = Path(a.salida)
@@ -70,6 +72,8 @@ def main():
         f0s = dict(r["f0"])
         if f_aud:
             f0s["audacity"] = f_aud
+        if a.emular_audacity:
+            f0s["audacity_emul"], _ = f0_espectro_promediado(r["x"][r["inicio"]:], r["fs"])
 
         fila = {k: row.get(k, "") for k in ("archivo", "instrumento", "nota_esperada", "comentario")}
         fila["celular_hz"] = f_cel
@@ -114,7 +118,7 @@ def main():
         print(f"  {ruta.name:<42} ref={f_cel or float('nan'):.2f}  {msg}")
 
     df = pd.DataFrame(filas)
-    metodos = [m for m in ("fft", "hps", "yin", "audacity") if f"error_{m}" in df]
+    metodos = [m for m in ("fft", "audacity", "audacity_emul", "hps", "yin") if f"error_{m}" in df]
     df.to_csv(out / "resultados.csv", index=False, float_format="%.3f")
     pd.DataFrame(filas_vent).to_csv(out / "ventanas.csv", index=False, float_format="%.3f")
     pd.DataFrame(filas_arm).to_csv(out / "armonicos.csv", index=False, float_format="%.4f")

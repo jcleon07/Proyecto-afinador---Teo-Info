@@ -21,11 +21,14 @@ afinador/                 paquete
   notas.py                nota temperada más cercana y cents, ec. (4) y (5)    (III-D)
   armonicos.py            picos k·f0, Parseval, inarmonicidad, decaimiento     (IV-F)
   evaluacion.py           error vs celular, clasificación de fallas, MAE        (IV-E)
+  ruido.py                AWGN con SNR conocida y barrido de SNR
   analisis.py             análisis de un archivo, estudio de ventanas          (IV-C)
   graficas.py             figuras para el artículo
 afinar.py                 afinar un solo archivo (con indicador tipo aguja)
 procesar_banco.py         procesar todo el banco y evaluar contra el celular
 comparar_timbre.py        comparar el timbre de dos instrumentos en la misma nota
+robustez_ruido.py         barrido de ruido gaussiano con SNR conocida (30 a −15 dB)
+articulo/                 script que genera las figuras del artículo final
 generar_sinteticos.py     banco de prueba sintético (para probar sin grabar)
 datos/registro_plantilla.csv
 interfaz/                 afinador con interfaz gráfica (ver «Interfaz»)
@@ -42,7 +45,19 @@ python generar_sinteticos.py
 python procesar_banco.py datos/registro_sintetico.csv --salida resultados_sinteticos
 python comparar_timbre.py datos/sinteticos/timbre_guitarra_La3.wav datos/sinteticos/timbre_piano_La3.wav --etiquetas Guitarra Piano
 python afinar.py datos/sinteticos/guitarra_desafinada_Mi2_-35c.wav --graficar
+python robustez_ruido.py datos/registro_sintetico.csv --salida resultados_sinteticos
+python articulo/figuras_articulo.py resultados_sinteticos articulo/fig
 ```
+
+`procesar_banco.py --emular-audacity` agrega el Método 2 emulado (espectro promediado tipo
+Audacity). Con grabaciones reales se usa la lectura hecha a mano (`audacity_hz`).
+
+## Robustez frente al ruido
+
+`robustez_ruido.py` suma ruido gaussiano blanco a cada grabación del registro con SNR
+conocida (medida sobre el tramo analizado), con 10 realizaciones por nivel, y reporta la
+tasa de acierto y el MAE de cada método por SNR (`ruido.csv`, `ruido_resumen.csv`,
+`ruido_acierto.png`). Incluye la variante `yin_pb`: YIN con pasa bajas de 2 kHz.
 
 ## Interfaz
 
@@ -102,7 +117,7 @@ Clases de error: `correcto` (|e| < 50 cents), `armónico k` (e ≈ 1200·log2 k:
 
 - **Pico de la FFT** (Método 1, el de la propuesta): ventana de Hann, relleno con ceros ×4,
   máximo entre 60 y 1500 Hz e interpolación parabólica en dB, ec. (3).
-- **HPS** y **YIN**: la propuesta los menciona como referencia conceptual. Están
+- **HPS** (dominio de la frecuencia) y **YIN** (dominio del tiempo): la propuesta los menciona como referencia conceptual. Están
   implementados para mostrar *por qué* falla el pico de la FFT y cómo se corrige. El
   indicador de `afinar.py` usa YIN.
 
@@ -118,8 +133,8 @@ Clases de error: `correcto` (|e| < 50 cents), `armónico k` (e ≈ 1200·log2 k:
   punto de discusión.
 - **Ventanas**: sin relleno ni interpolación, el error máximo es de 21 cents con 0,1 s
   (Δf = 10 Hz) y de 2,5 cents con 1 s. Con relleno ×8 baja a 5 y 0,7 cents. Con la parábola
-  queda en unos 0,5 cents para todas las duraciones. Además, sin relleno, en 3 archivos
-  ganó el 2.º armónico (+1200 cents): si la fundamental cae entre dos bins, su pico se ve
+  queda en unos 0,5 cents para todas las duraciones. Además, sin relleno, en una nota por
+  duración (0,1, 0,25 y 0,5 s) ganó el 2.º armónico (+1200 cents): si la fundamental cae entre dos bins, su pico se ve
   más bajo (pérdida por *scalloping*). El relleno con ceros solo interpola el espectro: no
   cambia la resolución real fs/N.
 

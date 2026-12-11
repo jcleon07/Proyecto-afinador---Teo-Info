@@ -1,0 +1,93 @@
+archivo,instrumento,duracion_s,N,resolucion_hz,f0_sin_interp,f0_relleno_ceros,f0_parabola,error_sin_interp,error_relleno_ceros,error_parabola
+datos\sinteticos\guitarra_c6_Mi2.wav,guitarra,0.100,4410,10.000,250.000,246.959,247.240,1921.307,1900.119,1902.090
+datos\sinteticos\guitarra_c6_Mi2.wav,guitarra,0.250,11025,4.000,248.000,164.864,164.817,1907.402,1200.521,1200.034
+datos\sinteticos\guitarra_c6_Mi2.wav,guitarra,0.500,22050,2.000,164.000,164.864,164.817,1191.428,1200.521,1200.029
+datos\sinteticos\guitarra_c6_Mi2.wav,guitarra,1.000,44100,1.000,165.000,164.779,164.817,1201.953,1199.637,1200.032
+datos\sinteticos\guitarra_c5_La2.wav,guitarra,0.100,4410,10.000,220.000,220.042,220.015,1200.000,1200.334,1200.118
+datos\sinteticos\guitarra_c5_La2.wav,guitarra,0.250,11025,4.000,220.000,220.042,220.004,1200.000,1200.334,1200.028
+datos\sinteticos\guitarra_c5_La2.wav,guitarra,0.500,22050,2.000,220.000,220.042,220.004,1200.000,1200.334,1200.034
+datos\sinteticos\guitarra_c5_La2.wav,guitarra,1.000,44100,1.000,220.000,220.042,220.004,1200.000,1200.334,1200.035
+datos\sinteticos\guitarra_c4_Re3.wav,guitarra,0.100,4410,10.000,290.000,293.390,293.672,1178.264,1198.383,1200.046
+datos\sinteticos\guitarra_c4_Re3.wav,guitarra,0.250,11025,4.000,292.000,293.726,293.671,1190.162,1200.368,1200.042
+datos\sinteticos\guitarra_c4_Re3.wav,guitarra,0.500,22050,2.000,294.000,293.726,293.670,1201.980,1200.368,1200.038
+datos\sinteticos\guitarra_c4_Re3.wav,guitarra,1.000,44100,1.000,294.000,293.642,293.671,1201.980,1199.872,1200.038
+datos\sinteticos\guitarra_c3_Sol3.wav,guitarra,0.100,4410,10.000,390.000,392.308,392.005,1191.162,1201.378,1200.041
+datos\sinteticos\guitarra_c3_Sol3.wav,guitarra,0.250,11025,4.000,392.000,391.972,392.003,1200.018,1199.892,1200.029
+datos\sinteticos\guitarra_c3_Sol3.wav,guitarra,0.500,22050,2.000,196.000,195.986,195.999,0.018,-0.108,0.010
+datos\sinteticos\guitarra_c3_Sol3.wav,guitarra,1.000,44100,1.000,196.000,195.986,195.999,0.018,-0.108,0.007
+datos\sinteticos\guitarra_c2_Si3.wav,guitarra,0.100,4410,10.000,250.000,246.959,246.941,21.307,0.119,-0.010
+datos\sinteticos\guitarra_c2_Si3.wav,guitarra,0.250,11025,4.000,248.000,246.959,246.944,7.401,0.119,0.012
+datos\sinteticos\guitarra_c2_Si3.wav,guitarra,0.500,22050,2.000,494.000,246.959,246.943,1200.407,0.119,0.006
+datos\sinteticos\guitarra_c2_Si3.wav,guitarra,1.000,44100,1.000,247.000,246.959,246.943,0.407,0.119,0.006
+datos\sinteticos\guitarra_c1_Mi4.wav,guitarra,0.100,4410,10.000,330.000,329.727,329.631,1.953,0.521,0.016
+datos\sinteticos\guitarra_c1_Mi4.wav,guitarra,0.250,11025,4.000,328.000,329.727,329.630,-8.572,0.521,0.008
+datos\sinteticos\guitarra_c1_Mi4.wav,guitarra,0.500,22050,2.000,330.000,329.559,329.629,1.953,-0.363,0.005
+datos\sinteticos\guitarra_c1_Mi4.wav,guitarra,1.000,44100,1.000,330.000,329.643,329.629,1.953,0.079,0.006
+datos\sinteticos\guitarra_desafinada_Mi2_-35c.wav,guitarra,0.100,4410,10.000,240.000,242.249,242.263,1885.629,1901.773,1901.878
+datos\sinteticos\guitarra_desafinada_Mi2_-35c.wav,guitarra,0.250,11025,4.000,160.000,242.249,242.285,1183.674,1901.773,1902.032
+datos\sinteticos\guitarra_desafinada_Mi2_-35c.wav,guitarra,0.500,22050,2.000,242.000,161.499,161.519,1899.996,1199.818,1200.028
+datos\sinteticos\guitarra_desafinada_Mi2_-35c.wav,guitarra,1.000,44100,1.000,242.000,161.499,161.519,1899.996,1199.818,1200.028
+datos\sinteticos\guitarra_desafinada_Re3_+18c.wav,guitarra,0.100,4410,10.000,300.000,296.754,296.738,1218.951,1200.119,1200.025
+datos\sinteticos\guitarra_desafinada_Re3_+18c.wav,guitarra,0.250,11025,4.000,296.000,296.754,296.740,1195.712,1200.119,1200.033
+datos\sinteticos\guitarra_desafinada_Re3_+18c.wav,guitarra,0.500,22050,2.000,296.000,296.754,296.740,1195.712,1200.119,1200.034
+datos\sinteticos\guitarra_desafinada_Re3_+18c.wav,guitarra,1.000,44100,1.000,297.000,296.754,296.740,1201.551,1200.119,1200.034
+datos\sinteticos\guitarra_desafinada_Si3_-12c.wav,guitarra,0.100,4410,10.000,490.000,244.940,245.238,1198.333,-2.090,0.011
+datos\sinteticos\guitarra_desafinada_Si3_-12c.wav,guitarra,0.250,11025,4.000,244.000,245.277,245.238,-8.748,0.287,0.011
+datos\sinteticos\guitarra_desafinada_Si3_-12c.wav,guitarra,0.500,22050,2.000,246.000,245.277,245.237,5.385,0.287,0.009
+datos\sinteticos\guitarra_desafinada_Si3_-12c.wav,guitarra,1.000,44100,1.000,245.000,245.277,245.237,-1.667,0.287,0.008
+datos\sinteticos\piano_La2.wav,piano,0.100,4410,10.000,110.000,109.685,110.018,0.000,-4.969,0.282
+datos\sinteticos\piano_La2.wav,piano,0.250,11025,4.000,220.000,110.021,110.017,1200.000,0.334,0.264
+datos\sinteticos\piano_La2.wav,piano,0.500,22050,2.000,110.000,110.021,110.016,0.000,0.334,0.254
+datos\sinteticos\piano_La2.wav,piano,1.000,44100,1.000,110.000,110.021,110.017,0.000,0.334,0.261
+datos\sinteticos\piano_Do3.wav,piano,0.100,4410,10.000,130.000,130.545,130.832,-10.793,-3.550,0.246
+datos\sinteticos\piano_Do3.wav,piano,0.250,11025,4.000,132.000,130.882,130.831,15.638,0.906,0.244
+datos\sinteticos\piano_Do3.wav,piano,0.500,22050,2.000,130.000,130.882,130.832,-10.793,0.906,0.257
+datos\sinteticos\piano_Do3.wav,piano,1.000,44100,1.000,131.000,130.797,130.832,2.473,-0.207,0.256
+datos\sinteticos\piano_La3.wav,piano,0.100,4410,10.000,220.000,220.042,220.032,0.000,0.334,0.249
+datos\sinteticos\piano_La3.wav,piano,0.250,11025,4.000,220.000,220.042,220.033,0.000,0.334,0.256
+datos\sinteticos\piano_La3.wav,piano,0.500,22050,2.000,220.000,220.042,220.033,0.000,0.334,0.262
+datos\sinteticos\piano_La3.wav,piano,1.000,44100,1.000,220.000,220.042,220.033,0.000,0.334,0.259
+datos\sinteticos\piano_Mi4.wav,piano,0.100,4410,10.000,330.000,329.727,329.726,1.953,0.521,0.512
+datos\sinteticos\piano_Mi4.wav,piano,0.250,11025,4.000,328.000,329.727,329.726,-8.572,0.521,0.515
+datos\sinteticos\piano_Mi4.wav,piano,0.500,22050,2.000,330.000,329.727,329.727,1.953,0.521,0.518
+datos\sinteticos\piano_Mi4.wav,piano,1.000,44100,1.000,330.000,329.727,329.726,1.953,0.521,0.517
+datos\sinteticos\piano_La4.wav,piano,0.100,4410,10.000,440.000,440.085,440.131,0.000,0.334,0.515
+datos\sinteticos\piano_La4.wav,piano,0.250,11025,4.000,440.000,440.085,440.132,0.000,0.334,0.518
+datos\sinteticos\piano_La4.wav,piano,0.500,22050,2.000,440.000,440.085,440.132,0.000,0.334,0.518
+datos\sinteticos\piano_La4.wav,piano,1.000,44100,1.000,440.000,440.169,440.132,0.000,0.665,0.520
+datos\sinteticos\piano_Do5.wav,piano,0.100,4410,10.000,520.000,523.526,523.410,-10.790,0.910,0.526
+datos\sinteticos\piano_Do5.wav,piano,0.250,11025,4.000,524.000,523.526,523.408,2.476,0.910,0.518
+datos\sinteticos\piano_Do5.wav,piano,0.500,22050,2.000,524.000,523.358,523.408,2.476,0.353,0.520
+datos\sinteticos\piano_Do5.wav,piano,1.000,44100,1.000,523.000,523.442,523.408,-0.831,0.631,0.520
+datos\sinteticos\piano_La5.wav,piano,0.100,4410,10.000,880.000,880.170,880.262,0.000,0.334,0.515
+datos\sinteticos\piano_La5.wav,piano,0.250,11025,4.000,880.000,880.170,880.264,0.000,0.334,0.520
+datos\sinteticos\piano_La5.wav,piano,0.500,22050,2.000,880.000,880.338,880.264,0.000,0.665,0.519
+datos\sinteticos\piano_La5.wav,piano,1.000,44100,1.000,880.000,880.254,880.264,0.000,0.499,0.519
+datos\sinteticos\voz_La2.wav,voz,0.100,4410,10.000,780.000,775.868,775.698,3391.165,3381.970,3381.590
+datos\sinteticos\voz_La2.wav,voz,0.250,11025,4.000,764.000,764.092,764.041,3355.283,3355.492,3355.377
+datos\sinteticos\voz_La2.wav,voz,0.500,22050,2.000,764.000,764.597,764.518,3355.283,3356.635,3356.457
+datos\sinteticos\voz_La2.wav,voz,1.000,44100,1.000,765.000,764.513,764.540,3357.547,3356.445,3356.505
+datos\sinteticos\voz_La3.wav,voz,0.100,4410,10.000,1090.000,1086.754,1087.032,2770.503,2765.340,2765.783
+datos\sinteticos\voz_La3.wav,voz,0.250,11025,4.000,1112.000,1109.969,1110.025,2805.098,2801.933,2802.019
+datos\sinteticos\voz_La3.wav,voz,0.500,22050,2.000,1112.000,1110.979,1111.049,2805.098,2803.507,2803.616
+datos\sinteticos\voz_La3.wav,voz,1.000,44100,1.000,1111.000,1111.063,1089.058,2803.540,2803.638,2769.006
+datos\sinteticos\voz_Mi4.wav,voz,0.100,4410,10.000,1000.000,996.584,996.291,1921.307,1915.382,1914.874
+datos\sinteticos\voz_Mi4.wav,voz,0.250,11025,4.000,980.000,980.434,980.346,1886.332,1887.097,1886.943
+datos\sinteticos\voz_Mi4.wav,voz,0.500,22050,2.000,654.000,653.735,653.791,1186.142,1185.439,1185.590
+datos\sinteticos\voz_Mi4.wav,voz,1.000,44100,1.000,654.000,653.819,653.790,1186.142,1185.662,1185.586
+datos\sinteticos\caso_fundamental_ausente_La3.wav,caso especial,0.100,4410,10.000,440.000,440.085,439.999,1200.000,1200.334,1199.998
+datos\sinteticos\caso_fundamental_ausente_La3.wav,caso especial,0.250,11025,4.000,440.000,440.085,439.999,1200.000,1200.334,1199.996
+datos\sinteticos\caso_fundamental_ausente_La3.wav,caso especial,0.500,22050,2.000,440.000,439.917,440.000,1200.000,1199.672,1200.001
+datos\sinteticos\caso_fundamental_ausente_La3.wav,caso especial,1.000,44100,1.000,440.000,440.001,440.000,1200.000,1200.003,1200.000
+datos\sinteticos\caso_ruido_10dB_Sol3.wav,caso especial,0.100,4410,10.000,390.000,392.308,392.121,1191.145,1201.360,1200.536
+datos\sinteticos\caso_ruido_10dB_Sol3.wav,caso especial,0.250,11025,4.000,392.000,391.972,391.999,1200.000,1199.875,1199.994
+datos\sinteticos\caso_ruido_10dB_Sol3.wav,caso especial,0.500,22050,2.000,196.000,195.986,196.005,0.000,-0.125,0.041
+datos\sinteticos\caso_ruido_10dB_Sol3.wav,caso especial,1.000,44100,1.000,196.000,195.986,195.996,0.000,-0.125,-0.036
+datos\sinteticos\timbre_guitarra_La3.wav,timbre,0.100,4410,10.000,220.000,220.042,219.999,0.000,0.334,-0.009
+datos\sinteticos\timbre_guitarra_La3.wav,timbre,0.250,11025,4.000,220.000,220.042,220.001,0.000,0.334,0.006
+datos\sinteticos\timbre_guitarra_La3.wav,timbre,0.500,22050,2.000,220.000,220.042,220.001,0.000,0.334,0.008
+datos\sinteticos\timbre_guitarra_La3.wav,timbre,1.000,44100,1.000,220.000,220.042,220.001,0.000,0.334,0.009
+datos\sinteticos\timbre_piano_La3.wav,timbre,0.100,4410,10.000,220.000,220.042,220.030,0.000,0.334,0.235
+datos\sinteticos\timbre_piano_La3.wav,timbre,0.250,11025,4.000,220.000,220.042,220.033,0.000,0.334,0.256
+datos\sinteticos\timbre_piano_La3.wav,timbre,0.500,22050,2.000,220.000,220.042,220.033,0.000,0.334,0.258
+datos\sinteticos\timbre_piano_La3.wav,timbre,1.000,44100,1.000,220.000,220.042,220.033,0.000,0.334,0.260

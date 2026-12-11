@@ -1,0 +1,24 @@
+archivo,instrumento,nota_esperada,celular_hz,celular_nota,celular_cents,audacity_hz,comentario
+datos\sinteticos\guitarra_c6_Mi2.wav,guitarra,Mi2,82.407,Mi2,0.0,,
+datos\sinteticos\guitarra_c5_La2.wav,guitarra,La2,110.0,La2,0.0,,
+datos\sinteticos\guitarra_c4_Re3.wav,guitarra,Re3,146.832,Re3,0.0,,
+datos\sinteticos\guitarra_c3_Sol3.wav,guitarra,Sol3,195.998,Sol3,0.0,,
+datos\sinteticos\guitarra_c2_Si3.wav,guitarra,Si3,246.942,Si3,0.0,,
+datos\sinteticos\guitarra_c1_Mi4.wav,guitarra,Mi4,329.628,Mi4,0.0,,
+datos\sinteticos\guitarra_desafinada_Mi2_-35c.wav,guitarra,Mi2,80.758,Mi2,-35.0,,-35 cents
+datos\sinteticos\guitarra_desafinada_Re3_+18c.wav,guitarra,Re3,148.367,Re3,18.0,,+18 cents
+datos\sinteticos\guitarra_desafinada_Si3_-12c.wav,guitarra,Si3,245.236,Si3,-12.0,,-12 cents
+datos\sinteticos\piano_La2.wav,piano,La2,110.0,La2,0.0,,
+datos\sinteticos\piano_Do3.wav,piano,Do3,130.813,Do3,0.0,,
+datos\sinteticos\piano_La3.wav,piano,La3,220.0,La3,0.0,,
+datos\sinteticos\piano_Mi4.wav,piano,Mi4,329.628,Mi4,0.0,,
+datos\sinteticos\piano_La4.wav,piano,La4,440.0,La4,0.0,,
+datos\sinteticos\piano_Do5.wav,piano,Do5,523.251,Do5,0.0,,
+datos\sinteticos\piano_La5.wav,piano,La5,880.0,La5,0.0,,
+datos\sinteticos\voz_La2.wav,voz,La2,110.0,La2,0.0,,
+datos\sinteticos\voz_La3.wav,voz,La3,220.0,La3,0.0,,
+datos\sinteticos\voz_Mi4.wav,voz,Mi4,329.628,Mi4,0.0,,
+datos\sinteticos\caso_fundamental_ausente_La3.wav,caso especial,La3,220.0,La3,0.0,,sin componente en f0
+datos\sinteticos\caso_ruido_10dB_Sol3.wav,caso especial,Sol3,196.0,Sol3,0.0,,SNR 10 dB
+datos\sinteticos\timbre_guitarra_La3.wav,timbre,La3,220.0,La3,0.0,,timbre
+datos\sinteticos\timbre_piano_La3.wav,timbre,La3,220.0,La3,0.0,,timbre
